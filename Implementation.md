@@ -28,7 +28,7 @@ The [Parser](https://github.com/Muqsit/arithmexp/blob/master/src/muqsit/arithmex
 With these transformations performed, it becomes a lot simpler to perform the conversion. Each nested entry is visited and the position of the binary operator is swapped with its right operand. The resulting token tree is then flattened in the order of occurrence of tokens, and this becomes the postfix notation for the given infix expression.
 
 ## Expression Evaluation
-The `Parser` returns an [`Expression`](https://github.com/Muqsit/arithmexp/blob/master/src/muqsit/arithmexp/expression/Expression.php) instance on successfully parsing. The `Expression` holds the postfix token array for the given expression. Evaluation of the expression is done by performing stack operations on the postfix token array:
+The `Parser` returns an [`Expression`](https://github.com/Muqsit/arithmexp/blob/master/src/muqsit/arithmexp/expression/Expression.php) instance on successfully parsing. The `Expression` holds the postfix token array for the given expression. Evaluation of the expression is done by performing stack operations on the postfix token array.
 <pre>
 <b>stack</b> = []
 for each <b>token</b> in <b>postfixTokens</b> do
