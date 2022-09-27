@@ -1,5 +1,5 @@
 ## Tokens
-A token is a piece of string within the expression that has an influence on the expression it occurs within. For example, in the expression `x + y * 2`, the tokens are `x`, `+`, `y`, `*`, and `2`. Whitespace is not considered a token as it has no impact on the expression. This method of composing tokens gives the writer the liberty to format an expression as they desire. Below is a table of all tokens within `arithmexp`.
+A token is a piece of string that has an influence on the expression it occurs within. For example, in the expression `x + y * 2`, the tokens are `x`, `+`, `y`, `*`, and `2`. Whitespace is not considered a token as it has no impact on the expression. This method of composing tokens gives the writer the liberty to format an expression as they desire. Below is a table of all tokens within `arithmexp`.
 | Token Name        | Token Symbols               |
 | ----------------- | --------------------------- |
 | Binary Operator   | `+` `/` `**` `%` `*` `-`    |
