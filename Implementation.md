@@ -1,13 +1,15 @@
 ## Tokens
 A token is a piece of string that has an influence on the expression it occurs within. For example, in the expression `x + y * 2`, the tokens are `x`, `+`, `y`, `*`, and `2`. Whitespace is not considered a token as it has no impact on the expression. This method of composing tokens gives the writer the liberty to format an expression as they desire. Below is a table of all tokens within `arithmexp`.
-| Token Name        | Token Symbols               |
-| ----------------- | --------------------------- |
-| Binary Operator   | `+` `/` `**` `%` `*` `-`    |
-| Numeric Literal   | `[0-9]` `.`                 |
-| Parenthesis Left  | `(`                         |
-| Parenthesis Right | `)`                         |
-| Unary Operator    | `+` `-`                     |
-| Variable          | `[A-Z]` `[a-z]` `[0-9]` `_` |
+| Token Name                           | Token Symbols                                       |
+| ------------------------------------ | ---------------------------                         |
+| Binary Operator                      | `+` `/` `**` `%` `*` `-`                            |
+| Function Call                        | `[A-Z]` `[a-z]` `[0-9]` `_` followed by parenthesis |
+| Function Call Argument Separator     | `,`                                                 |
+| Identifier                           | `[A-Z]` `[a-z]` `[0-9]` `_`                         |
+| Numeric Literal                      | `[0-9]` `.`                                         |
+| Parenthesis Left                     | `(`                                                 |
+| Parenthesis Right                    | `)`                                                 |
+| Unary Operator                       | `+` `-`                                             |
 
 ## Tokenization
 The [`Scanner` class](https://github.com/Muqsit/arithmexp/blob/master/src/muqsit/arithmexp/Scanner.php) takes the role of constructing an array of tokens from a given expression string (in other words, the Scanner performs [tokenization](https://en.wikipedia.org/wiki/Lexical_analysis#Tokenization)). The `Scanner` consists of an array of [token builders](https://github.com/Muqsit/arithmexp/tree/master/src/muqsit/arithmexp/token/builder) such as a [numeric literal token builder (which scans for `1`, `2.34`, etc.)](https://github.com/Muqsit/arithmexp/blob/master/src/muqsit/arithmexp/token/builder/NumericLiteralTokenBuilder.php), a [parenthesis token builder (which scans for `(`, and `)`)](https://github.com/Muqsit/arithmexp/blob/master/src/muqsit/arithmexp/token/builder/ParenthesisTokenBuilder.php), etc. Tokenization is the very first stage of parsing.
