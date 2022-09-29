@@ -6,7 +6,7 @@ A function may be registered for a given parser statically (before expressions a
 $registry = $parser->getFunctionRegistry();
 $registry->register("intp1", static fn(int $x) : int => $x + 1);
 $registry->register("num2", static fn(float $x) : float => $x * 2);
-$registry->register("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x * $x + $y * $y));
+$registry->register("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x1 * $y1 + $x2 * $y2));
 
 $parser->parse("int(2)")->evaluate(); // 3
 $parser->parse("num2(num2(2))")->evaluate(); // 8
