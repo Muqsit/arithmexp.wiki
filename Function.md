@@ -1,5 +1,44 @@
 A function is identified by its unique name. Every function may have any number of non-negative inputs and a numeric output. The inputs and outputs may be either a `float` type, an `int` type or a `number` type (which is `int|float`).
 
+## Function Definition
+A function may be registered for a given parser statically (before expressions are parsed). This can be done by invoking `FunctionRegistry::register()`.
+```php
+$registry = $parser->getFunctionRegistry();
+$registry->register("intp1", static fn(int $x) : int => $x + 1);
+$registry->register("num2", static fn(float $x) : float => $x * 2);
+$registry->register("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x * $x + $y * $y));
+
+$parser->parse("int(2)")->evaluate(); // 3
+$parser->parse("num2(num2(2))")->evaluate(); // 8
+$parser->parse("dist2d(2, 3, 4, 5)")->evaluate(); // 1032
+```
+
+A function can be registered as _deterministic_ so that it is treated to return the same result for the same set of inputs. The meaning of _deterministic_ here is the same as its meaning in context of SQL. To register a deterministic function, the `deterministic` parameter of `FunctionRegistry::register()` must be set to `true`.
+```php
+$registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, true /* register this function as deterministic */);
+```
+A deterministic function leaves an easy optimization path — deterministic functions with deterministic inputs can be computed during the _parsing_ stage rather than the _evaluation_ stage. Some of the example instances of this optimization are listed below:
+- The expression `max(sum(2, 3), sum(4, 5))` is pre-computed as `9`. The functions `max()` and `sum()` are invoked only during the parsing stage and no function call occurs during evaluation.
+- The expression `max(sum(x, 3), sum(4, 5))` is pre-computed as `max(sum(x, 3), 9)`. The function call `sum(4, 5)` is resolved during the parsing stage, while the other function calls are resolved during evaluation.
+- No optimization transformation occurs on the expression `max(sum(x, y), sum(z, w))`.
+
+## Function Call Syntax
+A function call is made by mentioning the function name followed by an open and a close curve brackets tokens containing the function arguments. Function arguments must be separated by a comma, such as `fn()`, `fn(x)`, `fn(x, y)`, etc. If no argument is supplied following a comma, the function's default value for the parameter is used.
+
+For example, for the given function `fn(int $x = 1, int $y = 2) : int => $x + $y`:
+- The function call `fn()` resolves to `3`.
+- The function call `fn(2)` resolves to `4`.
+- The function call `fn(2, 3)` resolves to `5`.
+- The function call `fn(2, )` resolves to `4`.
+- The function call `fn(,)` resolves to `3`.
+- The function call `fn(, 1)` resolves to `2`.
+
+For the given function `fn(int $x = 1, int $y) : int => $x + $y`:
+- The function call `fn()` throws a `ParseException` as the parameter `$y` does not have a default value.
+- The function call `fn(1)` throws a `ParseException` as the parameter `$y` does not have a default value.
+- The function call `fn(1,)` throws a `ParseException` as the parameter `$y` does not have a default value.
+- The function call `fn(, 1)` resolves to `2`.
+
 ## List of available functions
 Below is a list of functions provided by `arithmexp` out-of-the-box. These functions are directly ported from [PHP's list of math functions](https://www.php.net/manual/en/ref.math.php) and behave the same way.
 - `abs(number num) : number` — Absolute value
@@ -41,42 +80,3 @@ Below is a list of functions provided by `arithmexp` out-of-the-box. These funct
 - `sqrt(float num) : float` — Square root
 - `tan(float num) : float` — Tangent
 - `tanh(float num) : float` — Hyperbolic tangent
-
-## Function Definition
-A function may be registered for a given parser statically (before expressions are parsed). This can be done by invoking `FunctionRegistry::register()`.
-```php
-$registry = $parser->getFunctionRegistry();
-$registry->register("intp1", static fn(int $x) : int => $x + 1);
-$registry->register("num2", static fn(float $x) : float => $x * 2);
-$registry->register("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x * $x + $y * $y));
-
-$parser->parse("int(2)")->evaluate(); // 3
-$parser->parse("num2(num2(2))")->evaluate(); // 8
-$parser->parse("dist2d(2, 3, 4, 5)")->evaluate(); // 1032
-```
-
-A function can be registered as _deterministic_ so that it is treated to return the same result for the same set of inputs. The meaning of _deterministic_ here is the same as its meaning in context of SQL. To register a deterministic function, the `deterministic` parameter of `FunctionRegistry::register()` must be set to `true`.
-```php
-$registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, true /* register this function as deterministic */);
-```
-A deterministic function leaves an easy optimization path — deterministic functions with deterministic inputs can be computed during the _parsing_ stage rather than the _evaluation_ stage. Some of the example instances of this optimization are listed below:
-- The expression `max(sum(2, 3), sum(4, 5))` is pre-computed as `9`. The functions `max()` and `sum()` are invoked only during the parsing stage and no function call occurs during evaluation.
-- The expression `max(sum(x, 3), sum(4, 5))` is pre-computed as `max(sum(x, 3), 9)`. The function call `sum(4, 5)` is resolved during the parsing stage, while the other function calls are resolved during evaluation.
-- No optimization transformation occurs on the expression `max(sum(x, y), sum(z, w))`.
-
-## Function Call Syntax
-A function call is made by mentioning the function name followed by an open and a close curve brackets tokens containing the function arguments. Function arguments must be separated by a comma, such as `fn()`, `fn(x)`, `fn(x, y)`, etc. If no argument is supplied following a comma, the function's default value for the parameter is used.
-
-For example, for the given function `fn(int $x = 1, int $y = 2) : int => $x + $y`:
-- The function call `fn()` resolves to `3`.
-- The function call `fn(2)` resolves to `4`.
-- The function call `fn(2, 3)` resolves to `5`.
-- The function call `fn(2, )` resolves to `4`.
-- The function call `fn(,)` resolves to `3`.
-- The function call `fn(, 1)` resolves to `2`.
-
-For the given function `fn(int $x = 1, int $y) : int => $x + $y`:
-- The function call `fn()` throws a `ParseException` as the parameter `$y` does not have a default value.
-- The function call `fn(1)` throws a `ParseException` as the parameter `$y` does not have a default value.
-- The function call `fn(1,)` throws a `ParseException` as the parameter `$y` does not have a default value.
-- The function call `fn(, 1)` resolves to `2`.
