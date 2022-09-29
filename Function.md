@@ -23,7 +23,7 @@ A deterministic function leaves an easy optimization path — deterministic func
 - No optimization transformation occurs on the expression `max(sum(x, y), sum(z, w))`.
 
 ## Function Call Syntax
-A function call is made by mentioning the function name followed by an open and a close curve brackets tokens containing the function arguments. Function arguments must be separated by a comma, such as `fn()`, `fn(x)`, `fn(x, y)`, etc. If no argument is supplied following a comma, the function's default value for the parameter is used.
+A function call is made by mentioning the function name followed by an open and a close curve bracket containing the function arguments. Function arguments must be separated by a comma, such as `fn()`, `fn(x)`, `fn(x, y)`, etc. If no argument is supplied following a comma, the function's default value for the parameter is used.
 
 For example, for the given function `fn(int $x = 1, int $y = 2) : int => $x + $y`:
 - The function call `fn()` resolves to `3`.
