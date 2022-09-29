@@ -20,7 +20,7 @@ Functions accept any number of numeric inputs (including a varying number of inp
 - `fn(int ...$values) : float`
 - `fn(int $x, int $y, float ...$values) : float`
 
-A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To register a deterministic function, the `deterministic` parameter must be set to `true` at the time of registration.
+A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To define a deterministic function, the `deterministic` parameter must be set to `true` at the time of registration.
 ```php
 $registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, true /* register this function as deterministic */);
 ```
