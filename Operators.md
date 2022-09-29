@@ -1,5 +1,5 @@
 ## Operators
-`arithmexp` features two kinds of operators — unary, and binary. Unary operands are internally converted to binary operands. For example, `x + -y` is computed as `x + (-1 * y)`. Below is a list of all operators featured by the library.
+`arithmexp` features two kinds of operators — unary, and binary. Below is a list of all operators featured by the library.
 | Operator | Name                  |
 | -------- | --------------------- |
 | `+`      | Binary Addition       |
