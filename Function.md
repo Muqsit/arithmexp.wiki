@@ -10,7 +10,7 @@ $registry->register("dist2d", static fn(float $x1, float $y1, float $x2, float $
 
 $parser->parse("int(2)")->evaluate(); // 3
 $parser->parse("num2(num2(2))")->evaluate(); // 8
-$parser->parse("dist2d(2, 3, 4, 5)")->evaluate(); // 5.09901951359
+$parser->parse("dist2d(2, 3, 4, 5)")->evaluate(); // 5.0990195135927845
 ```
 
 A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To register a deterministic function, the `deterministic` parameter must be set to `true` at the time of registration.
