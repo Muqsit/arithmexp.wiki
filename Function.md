@@ -69,7 +69,6 @@ Below is a list of functions provided by `arithmexp` out-of-the-box. These funct
 - [`min(number ...values) : number`](https://www.php.net/manual/en/function.min.php) — Find lowest value
 - [`mt_getrandmax() : int`](https://www.php.net/manual/en/function.mt-getrandmax.php) — Show largest possible random value
 - [`mt_rand(int min, int max) : int`](https://www.php.net/manual/en/function.mt-rand.php) — Generate a random value via the Mersenne Twister Random Number Generator
-- [`mt_srand(int seed = 0, int mode = MT_RAND_MT19937) : void`](https://www.php.net/manual/en/function.mt-srand.php) — Seeds the Mersenne Twister Random Number Generator
 - [`pi() : float`](https://www.php.net/manual/en/function.pi.php) — Get value of pi
 - [`pow(number num, number exponent) : number`](https://www.php.net/manual/en/function.pow.php) — Exponential expression
 - [`rad2deg(float num) : float`](https://www.php.net/manual/en/function.rad2deg.php) — Converts the radian number to the equivalent number in degrees
