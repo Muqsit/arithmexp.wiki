@@ -13,7 +13,7 @@ $parser->parse("num2(num2(2))")->evaluate(); // 8
 $parser->parse("dist2d(2, 3, 4, 5)")->evaluate(); // 1032
 ```
 
-A function can be registered as _deterministic_ so that it is treated to return the same result for the same set of inputs. The meaning of _deterministic_ here is the same as its meaning in context of SQL. To register a deterministic function, the `deterministic` parameter of `FunctionRegistry::register()` must be set to `true`.
+A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To register a deterministic function, the `deterministic` parameter must be set to `true` at the time of registration.
 ```php
 $registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, true /* register this function as deterministic */);
 ```
