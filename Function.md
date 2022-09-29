@@ -12,12 +12,19 @@ $parser->parse("int(2)")->evaluate(); // 3
 $parser->parse("num2(num2(2))")->evaluate(); // 8
 $parser->parse("dist2d(2, 3, 4, 5)")->evaluate(); // 5.0990195135927845
 ```
+Functions accept any number of numeric inputs (including a varying number of inputs (variadic)), and return a numeric output. Below are some examples of valid function signatures:
+- `fn() : int`
+- `fn() : float`
+- `fn() : int|float`
+- `fn(int $x, int|float $y) : int`
+- `fn(int ...$values) : float`
+- `fn(int $x, int $y, float ...$values) : float`
 
 A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To register a deterministic function, the `deterministic` parameter must be set to `true` at the time of registration.
 ```php
 $registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, true /* register this function as deterministic */);
 ```
-A deterministic function leaves an easy optimization path — deterministic functions with deterministic inputs can be computed during the _parsing_ stage rather than the _evaluation_ stage. Some of the example instances of this optimization are listed below:
+Function calls to deterministic functions having deterministic inputs are computed during the _parsing_ stage rather than the _evaluation_ stage. Some of the example instances of this optimization are listed below:
 - The expression `max(sum(2, 3), sum(4, 5))` is pre-computed as `9`. The functions `max()` and `sum()` are invoked only during the parsing stage and no function call occurs during evaluation.
 - The expression `max(sum(x, 3), sum(4, 5))` is pre-computed as `max(sum(x, 3), 9)`. The function call `sum(4, 5)` is resolved during the parsing stage, while the other function calls are resolved during evaluation.
 - No optimization transformation occurs on the expression `max(sum(x, y), sum(z, w))`.
