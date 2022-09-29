@@ -26,18 +26,18 @@ A deterministic function leaves an easy optimization path — deterministic func
 A function call is made by mentioning the function name followed by an open and a close curve bracket containing the function arguments. Function arguments must be separated by a comma, such as `fn()`, `fn(x)`, `fn(x, y)`, etc. If no argument is supplied following a comma, the function's default value for the parameter is used.
 
 For example, for the given function `fn(int $x = 1, int $y = 2) : int => $x + $y`:
-- The function call `fn()` resolves to `3`.
-- The function call `fn(2)` resolves to `4`.
-- The function call `fn(2, 3)` resolves to `5`.
-- The function call `fn(2, )` resolves to `4`.
-- The function call `fn(,)` resolves to `3`.
-- The function call `fn(, 1)` resolves to `2`.
+- `fn()` resolves to `3`.
+- `fn(2)` resolves to `4`.
+- `fn(2, 3)` resolves to `5`.
+- `fn(2, )` resolves to `4`.
+- `fn(,)` resolves to `3`.
+- `fn(, 1)` resolves to `2`.
 
 For the given function `fn(int $x = 1, int $y) : int => $x + $y`:
-- The function call `fn()` throws a `ParseException` as the parameter `$y` does not have a default value.
-- The function call `fn(1)` throws a `ParseException` as the parameter `$y` does not have a default value.
-- The function call `fn(1,)` throws a `ParseException` as the parameter `$y` does not have a default value.
-- The function call `fn(, 1)` resolves to `2`.
+- `fn()` throws a `ParseException` as the parameter `$y` does not have a default value.
+- `fn(1)` throws a `ParseException` as the parameter `$y` does not have a default value.
+- `fn(1,)` throws a `ParseException` as the parameter `$y` does not have a default value.
+- `fn(, 1)` resolves to `2`.
 
 ## List of available functions
 Below is a list of functions provided by `arithmexp` out-of-the-box. These functions are directly ported from [PHP's list of math functions](https://www.php.net/manual/en/ref.math.php) and behave the same way.
