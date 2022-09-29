@@ -41,42 +41,42 @@ For the given function `fn(int $x = 1, int $y) : int => $x + $y`:
 
 ## List of available functions
 Below is a list of functions provided by `arithmexp` out-of-the-box. These functions are directly ported from [PHP's list of math functions](https://www.php.net/manual/en/ref.math.php) and behave the same way.
-- `abs(number num) : number` — Absolute value
-- `acos(float num) : float` — Arc cosine
-- `acosh(float num) : float` — Inverse hyperbolic cosine
-- `asin(float num) : float` — Arc sine
-- `asinh(float num) : float` — Inverse hyperbolic sine
-- `atan2(float y, float x) : float` — Arc tangent of two variables
-- `atan(float num) : float` — Arc tangent
-- `atanh(float num) : float` — Inverse hyperbolic tangent
-- `ceil(number num) : float` — Round fractions up
-- `cos(float num) : float` — Cosine
-- `cosh(float num) : float` — Hyperbolic cosine
-- `deg2rad(float num) : float` — Converts the number in degrees to the radian equivalent
-- `exp(float num) : float` — Calculates the exponent of e
-- `expm1(float num) : float` — Returns exp(number) - 1, computed in a way that is accurate even when the value of number is close to zero
-- `fdiv(float num1, float num2) : float` — Divides two numbers, according to IEEE 754
-- `floor(number num) : float` — Round fractions down
-- `fmod(float num1, float num2) : float` — Returns the floating point remainder (modulo) of the division of the arguments
-- `getrandmax() : int` — Show largest possible random value
-- `hypot(float x, float y) : float` — Calculate the length of the hypotenuse of a right-angle triangle
-- `intdiv(int num1, int num2) : int` — Integer division
-- `lcg_value() : float` — Combined linear congruential generator
-- `log10(float num) : float` — Base-10 logarithm
-- `log1p(float num) : float` — Returns log(1 + number), computed in a way that is accurate even when the value of number is close to zero
-- `log(float num, float base = M_E) : float` — Natural logarithm
-- `max(number ...values) : number` — Find highest value
-- `min(number ...values) : number` — Find lowest value
-- `mt_getrandmax() : int` — Show largest possible random value
-- `mt_rand(int min, int max) : int` — Generate a random value via the Mersenne Twister Random Number Generator
-- `mt_srand(int seed = 0, int mode = MT_RAND_MT19937) : void` — Seeds the Mersenne Twister Random Number Generator
-- `pi() : float` — Get value of pi
-- `pow(number num, number exponent) : number` — Exponential expression
-- `rad2deg(float num) : float` — Converts the radian number to the equivalent number in degrees
-- `rand(int min, int max) : int` — Generate a random integer
-- `round(number num, int precision = 0, int mode = PHP_ROUND_HALF_UP) : float` — Rounds a float
-- `sin(float num) : float` — Sine
-- `sinh(float num) : float` — Hyperbolic sine
-- `sqrt(float num) : float` — Square root
-- `tan(float num) : float` — Tangent
-- `tanh(float num) : float` — Hyperbolic tangent
+- [`abs(number num) : number`](https://www.php.net/manual/en/function.abs.php) — Absolute value
+- [`acos(float num) : float`](https://www.php.net/manual/en/function.acos.php) — Arc cosine
+- [`acosh(float num) : float`](https://www.php.net/manual/en/function.acosh.php) — Inverse hyperbolic cosine
+- [`asin(float num) : float`](https://www.php.net/manual/en/function.asin.php) — Arc sine
+- [`asinh(float num) : float`](https://www.php.net/manual/en/function.asinh.php) — Inverse hyperbolic sine
+- [`atan2(float y, float x) : float`](https://www.php.net/manual/en/function.atan2.php) — Arc tangent of two variables
+- [`atan(float num) : float`](https://www.php.net/manual/en/function.atan.php) — Arc tangent
+- [`atanh(float num) : float`](https://www.php.net/manual/en/function.atanh.php) — Inverse hyperbolic tangent
+- [`ceil(number num) : float`](https://www.php.net/manual/en/function.ceil.php) — Round fractions up
+- [`cos(float num) : float`](https://www.php.net/manual/en/function.cos.php) — Cosine
+- [`cosh(float num) : float`](https://www.php.net/manual/en/function.cosh.php) — Hyperbolic cosine
+- [`deg2rad(float num) : float`](https://www.php.net/manual/en/function.deg2rad.php) — Converts the number in degrees to the radian equivalent
+- [`exp(float num) : float`](https://www.php.net/manual/en/function.exp.php) — Calculates the exponent of e
+- [`expm1(float num) : float`](https://www.php.net/manual/en/function.expm1.php) — Returns exp(number) - 1, computed in a way that is accurate even when the value of number is close to zero
+- [`fdiv(float num1, float num2) : float`](https://www.php.net/manual/en/function.fdiv.php) — Divides two numbers, according to IEEE 754
+- [`floor(number num) : float`](https://www.php.net/manual/en/function.floor.php) — Round fractions down
+- [`fmod(float num1, float num2) : float`](https://www.php.net/manual/en/function.fmod.php) — Returns the floating point remainder (modulo) of the division of the arguments
+- [`getrandmax() : int`](https://www.php.net/manual/en/function.getrandmax.php) — Show largest possible random value
+- [`hypot(float x, float y) : float`](https://www.php.net/manual/en/function.hypot.php) — Calculate the length of the hypotenuse of a right-angle triangle
+- [`intdiv(int num1, int num2) : int`](https://www.php.net/manual/en/function.intdiv.php) — Integer division
+- [`lcg_value() : float`](https://www.php.net/manual/en/function.lcg-value.php) — Combined linear congruential generator
+- [`log10(float num) : float`](https://www.php.net/manual/en/function.log10.php) — Base-10 logarithm
+- [`log1p(float num) : float`](https://www.php.net/manual/en/function.log1p.php) — Returns log(1 + number), computed in a way that is accurate even when the value of number is close to zero
+- [`log(float num, float base = M_E) : float`](https://www.php.net/manual/en/function.log.php) — Natural logarithm
+- [`max(number ...values) : number`](https://www.php.net/manual/en/function.max.php) — Find highest value
+- [`min(number ...values) : number`](https://www.php.net/manual/en/function.min.php) — Find lowest value
+- [`mt_getrandmax() : int`](https://www.php.net/manual/en/function.mt-getrandmax.php) — Show largest possible random value
+- [`mt_rand(int min, int max) : int`](https://www.php.net/manual/en/function.mt-rand.php) — Generate a random value via the Mersenne Twister Random Number Generator
+- [`mt_srand(int seed = 0, int mode = MT_RAND_MT19937) : void`](https://www.php.net/manual/en/function.mt-srand.php) — Seeds the Mersenne Twister Random Number Generator
+- [`pi() : float`](https://www.php.net/manual/en/function.pi.php) — Get value of pi
+- [`pow(number num, number exponent) : number`](https://www.php.net/manual/en/function.pow.php) — Exponential expression
+- [`rad2deg(float num) : float`](https://www.php.net/manual/en/function.rad2deg.php) — Converts the radian number to the equivalent number in degrees
+- [`rand(int min, int max) : int`](https://www.php.net/manual/en/function.rand.php) — Generate a random integer
+- [`round(number num, int precision = 0, int mode = PHP_ROUND_HALF_UP) : float`](https://www.php.net/manual/en/function.round.php) — Rounds a float
+- [`sin(float num) : float`](https://www.php.net/manual/en/function.sin.php) — Sine
+- [`sinh(float num) : float`](https://www.php.net/manual/en/function.sinh.php) — Hyperbolic sine
+- [`sqrt(float num) : float`](https://www.php.net/manual/en/function.sqrt.php) — Square root
+- [`tan(float num) : float`](https://www.php.net/manual/en/function.tan.php) — Tangent
+- [`tanh(float num) : float`](https://www.php.net/manual/en/function.tanh.php) — Hyperbolic tangent
