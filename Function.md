@@ -8,7 +8,7 @@ $registry->register("intp1", static fn(int $x) : int => $x + 1);
 $registry->register("num2", static fn(float $x) : float => $x * 2);
 $registry->register("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x1 * $y1 + $x2 * $y2));
 
-$parser->parse("int(2)")->evaluate(); // 3
+$parser->parse("intp1(2)")->evaluate(); // 3
 $parser->parse("num2(num2(2))")->evaluate(); // 8
 $parser->parse("dist2d(2, 3, 4, 5)")->evaluate(); // 5.0990195135927845
 ```
