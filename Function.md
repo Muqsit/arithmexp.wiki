@@ -1,7 +1,7 @@
-A function is identified by its unique name. Every function may have any number of non-negative inputs and a numeric output. The inputs and outputs may be either a `float` type, an `int` type or a `number` type (which is `int|float`).
+A function is identified by its unique name. Every function has any non-negative number of inputs and a numeric output. The inputs and outputs are either a `float` type, an `int` type or a `number` type (i.e., `int|float`).
 
 ## Function Definition
-A function may be registered for a given parser statically (before expressions are parsed). This can be done by invoking `FunctionRegistry::register()`.
+A function may be registered for a given parser before expressions are parsed by invoking `FunctionRegistry::register()`.
 ```php
 $registry = $parser->getFunctionRegistry();
 $registry->register("intp1", static fn(int $x) : int => $x + 1);
