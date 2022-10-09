@@ -1,4 +1,3 @@
-## Operators
 `arithmexp` features two kinds of operators — unary, and binary. Below is a list of all operators featured by the library.
 | Operator | Name                  |
 | -------- | --------------------- |
