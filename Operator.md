@@ -47,3 +47,4 @@ $parser->parse("3..5")->evaluate(); // may be 4
 $parser->parse("3..5")->evaluate(); // may be 5
 $parser->parse("^5")->evaluate(); // 0.2
 ```
+Unary operators use prefix notation (the operator appears before its operand), while binary operators use infix notation (the operator appears between its operands). Commutativity and determinism here hold the same meaning as they do in [functions](https://github.com/Muqsit/arithmexp/wiki/Function).
