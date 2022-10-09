@@ -11,7 +11,6 @@
 | `+`      | Unary Positive        |
 
 ## Operator Precedence
-
 Operator precedence in `arithmexp` is at par with [PHP's arithmetic operator precedence](https://www.php.net/manual/en/language.operators.precedence.php). Precedence of binary operators is governed by two attributes — a priority value (an integer), and associativity (left-associative or right-associative). If an operator `~` is left-associative, then `x ~ y ~ z` will be computed as `(x ~ y) ~ z`. If the operator were right-associative, the expression would be computed as `x ~ (y ~ z)`. While there is no difference in the resulting value due to associativity type in the given expression, this may not always be the case when multiple operators are given the same precedence (such as in `x / y * z / w` when `/` and `*` are given the same precedence). You may read more about operator associativity [here](https://en.wikipedia.org/wiki/Operator_associativity).
 
 Below is a table of binary operators in ascending order of precedence.
@@ -20,3 +19,31 @@ Below is a table of binary operators in ascending order of precedence.
 | Right-associative | `**`        |
 | Left-associative  | `*` `/` `%` |
 | Left-associative  | `+` `-`     |
+
+## Operator Definition
+An operator may be registered for a given parser before expressions are parsed by invoking `BinaryOperatorRegistry::register()` to register a binary operator, or `UnaryOperatorRegistry::register()` to register a unary operator.
+```php
+$bop_registry = $parser->getBinaryOperatorRegistry();
+$bop_registry->register(new SimpleBinaryOperator(
+	"..", // <- symbol
+	"Random Value", // <- name
+	BinaryOperatorPrecedence::EXPONENTIAL,
+	RightBinaryOperatorAssignment::instance(),
+	static fn(int $x, int $y) : int => mt_rand($x, $y), // <- computer
+	false, // <- is deterministic?
+	false // <- is commutative?
+));
+
+$uop_registry = $parser->getUnaryOperatorRegistry();
+$uop_registry->register(new SimpleUnaryOperator(
+	"^", // <- symbol
+	"Reciprocal", // <- name
+	static fn(int|float $x) : int|float => 1 / $x, // <- computer
+	true // <- is determinstic?
+));
+
+$parser->parse("3..5")->evaluate(); // may be 3
+$parser->parse("3..5")->evaluate(); // may be 4
+$parser->parse("3..5")->evaluate(); // may be 5
+$parser->parse("^5")->evaluate(); // 0.2
+```
