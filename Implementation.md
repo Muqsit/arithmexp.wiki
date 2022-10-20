@@ -7,8 +7,7 @@ A token is a piece of string that has an influence on the expression it occurs w
 | Function Call Argument Separator     | `,`                                                 |
 | Identifier                           | `[A-Z]` `[a-z]` `[0-9]` `_`                         |
 | Numeric Literal                      | `[0-9]` `.`                                         |
-| Parenthesis Left                     | `(`                                                 |
-| Parenthesis Right                    | `)`                                                 |
+| Parenthesis                          | `(` `)` `[` `]` `{` `}`                             |
 | Unary Operator                       | `+` `-`                                             |
 
 ## Tokenization
