@@ -1,1 +1,1 @@
-<p align="center">Test out <code>arithmexp</code> parser and evaluator on the <a href="https://arithmexp.muqs.it/"><b>demo site</b></a>!</p>
+<p align="center">Test out <code>arithmexp</code> parser and evaluator on the <a href="https://arithmexp.pages.dev/"><b>demo site</b></a>!</p>
