@@ -1,0 +1,10 @@
+`arithmexp` performs several expression optimizations at the end of parsing stage to reduce as much computational cost as possible. To disable optimizations, replace `Parser::createDefault()` with `Parser::createUnoptimized()`. `arithmexp` executes the following optimization techniques on an expression:
+1. [**Constant folding**](https://en.wikipedia.org/wiki/Constant_folding) — Constant sub-expressions are evaluated at the parsing stage rather than the evaluation stage. For example, the expression `2 * 3 * x` gets rewritten as `6 * x`.
+2. [**Operator Strength Reduction**](https://en.wikipedia.org/wiki/Strength_reduction#Other_strength_reduction_operations) — Computation is reduced by incorporating various mathematical identities to solve sub-expressions at the parsing stage. For example, the expression `(x * y) ** 1` gets rewritten as `x * y`, while the expression `(x * 2) / (4 * x)` gets rewritten as a constant `0.5`.
+3. **Expression Reordering** — Operators in commutative operations (addition and multiplication) are rearranged by shifting numeric literals towards the right and variables towards the left. This optimization helps other optimization techniques further optimize an expression. For example, the expression `2 * x * 4` gets rewritten as `x * 2 * 4`, and later to `x * 6` during constant folding.
+
+Aside from the gain in performance, optimizations can help in detecting errors early. For example:
+- the expression `x / (y - y)` fails during the parsing stage (rather than the evaluation stage) due to _division by zero_
+- the expression `x % (y ** 0 - z ** 0)` fails during the parsing stage due to _modulo by zero_
+
+As the optimizer may rearrange the expression, the resulting expression may return a less precise value than the original (albeit being mathematically equivalent). For example, the parser may reorder `(39 * 126) / 47` as `(39 / 47) * 126`, resulting in `float(104.5531914893617)` instead of `float(104.55319148936171)` (an error of `1e-14`) due to how floating-point operations are handled by programming languages.
