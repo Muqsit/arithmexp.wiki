@@ -20,21 +20,38 @@ Functions accept any number of numeric inputs (including a varying number of inp
 - `fn(int ...$values) : float`
 - `fn(int $x, int $y, float ...$values) : float`
 
-### Deterministic Functions
-A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To define a deterministic function, the `deterministic` parameter must be set to `true` at the time of registration.
+### Commutative Functions
+A function may be registered as _commutative_, meaning it yields the same output regardless of the order of input parameters. For example, the built-in function `min` is registered as _commutative_ because `min(1, 2, 3) === min(3, 1, 2) === min(1, 3, 2)...`. The commutative property is an optimization hint which allows the optimizer to precompute a value such as `min(x, y) - min(y, x)` into `0` during the parsing stage. To define a commutative function, the flag `FunctionFlags::COMMUTATIVE` must be set at the time of registration.
 ```php
-$registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, true /* register this function as deterministic */);
+$registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, FunctionFlags::COMMUTATIVE);
+```
+
+### Deterministic Functions
+A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To define a deterministic function, the flag `FunctionFlags::DETERMINISTIC` must be set at the time of registration.
+```php
+$registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, FunctionFlags::COMMUTATIVE | FunctionFlags::DETERMINISTIC);
 ```
 Function calls to deterministic functions having deterministic inputs are computed during the _parsing_ stage rather than the _evaluation_ stage. Some of the example instances of this optimization are listed below:
 - The expression `max(sum(2, 3), sum(4, 5))` is pre-computed as `9`. The functions `max()` and `sum()` are invoked only during the parsing stage and no function call occurs during evaluation.
 - The expression `max(sum(x, 3), sum(4, 5))` is pre-computed as `max(sum(x, 3), 9)`. The function call `sum(4, 5)` is resolved during the parsing stage, while the other function calls are resolved during evaluation.
 - No optimization transformation occurs on the expression `max(sum(x, y), sum(z, w))`.
 
-### Commutative Functions
-A function may be registered as _commutative_, meaning it yields the same output regardless of the order of input parameters. For example, the built-in function `min` is registered as _commutative_ because `min(1, 2, 3) === min(3, 1, 2) === min(1, 3, 2)...`. The commutative property is an optimization hint which allows the optimizer to precompute a value such as `min(x, y) - min(y, x)` into `0` during the parsing stage. To define a commutative function, the `commutative` parameter must be set to `true` at the time of registration.
+### Idempotent Functions
+A function may be registered as _idempotent_ so that applying the same function multiple times on the same parameter has no change on the initially computed result (i.e., `f(f(x)) === f(x)`). To define an idempotent function, the flag `FunctionFlags::IDEMPOTENT` must be set at the time of registration.
 ```php
-$registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, true, true /* register this function as commutative */);
+$registry->register("modulus", static fn(int|float $x) : int|float => abs($x), FunctionFlags::IDEMPOTENT);
 ```
+Multiple function calls to idempotent functions are reduced based on their commutative property. If an idempotent function is non-commutative, only instances of `f(f(x))` are transformed to `f(x)` (this also includes `f(f(f(x))), f(f(f(f(x)))), ...`). Below are some examples on the behaviour of optimizing a non-commutative idempotent function — `round()`:
+- `round(round(x))`, `round(round(round(x)))`, `...` are transformed to `round(x)`
+- `round(round(round(x, 2)))` is transformed to `round(round(x, 2))`
+- No transformation occurs on the expression `round(round(x, 2))`
+- No transformation occurs on the expression `round(round(x), 2)`
+
+If an idempotent function is commutative, calls to the same function have their parameter list expanded during transformation. Below are some examples on the behaviour of optimizing a commutative idempotent function — `min()` (`FunctionFlags::COMMUTATIVE | FunctionFlags::IDEMPOTENT`):
+- `min(min(x))`, `min(min(min(x)))`, `...` are transformed to `min(x)`
+- `min(min(x, y))` is transformed to `min(x, y)`
+- `min(min(x, y), z, w)` is transformed to `min(x, y, z, w)`
+- `min(min(x, y), min(z, w))` is transformed to `min(x, y, z, w)`
 
 ## Function Call Syntax
 A function call is made by mentioning the function name followed by an open and a close curve bracket containing the function arguments. Function arguments must be separated by a comma, such as `fn()`, `fn(x)`, `fn(x, y)`, etc. If no argument is supplied following a comma, the function's default value for the parameter is used.
