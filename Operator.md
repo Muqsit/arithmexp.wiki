@@ -23,23 +23,22 @@ Below is a table of binary operators in ascending order of precedence.
 ## Operator Definition
 An operator may be registered for a given parser before expressions are parsed by invoking `BinaryOperatorRegistry::register()` to register a binary operator, or `UnaryOperatorRegistry::register()` to register a unary operator.
 ```php
-$bop_registry = $parser->getBinaryOperatorRegistry();
+$bop_registry = $parser->getOperatorManager()->getBinaryRegistry();
 $bop_registry->register(new SimpleBinaryOperator(
 	"..", // <- symbol
 	"Random Value", // <- name
 	BinaryOperatorPrecedence::EXPONENTIAL,
 	RightBinaryOperatorAssignment::instance(),
 	static fn(int $x, int $y) : int => mt_rand($x, $y), // <- computer
-	false, // <- is deterministic?
-	false // <- is commutative?
+	0 // <- function flags
 ));
 
-$uop_registry = $parser->getUnaryOperatorRegistry();
+$uop_registry = $parser->getOperatorManager()->getUnaryRegistry();
 $uop_registry->register(new SimpleUnaryOperator(
 	"^", // <- symbol
 	"Reciprocal", // <- name
 	static fn(int|float $x) : int|float => 1 / $x, // <- computer
-	true // <- is determinstic?
+	0 // <- function flags
 ));
 
 $parser->parse("3..5")->evaluate(); // may be 3
@@ -47,6 +46,6 @@ $parser->parse("3..5")->evaluate(); // may be 4
 $parser->parse("3..5")->evaluate(); // may be 5
 $parser->parse("^5")->evaluate(); // 0.2
 ```
-Unary operators use prefix notation (the operator appears before its operand), while binary operators use infix notation (the operator appears between its operands). Commutativity and determinism here hold the same meaning as they do in [functions](https://github.com/Muqsit/arithmexp/wiki/Function).
+Unary operators use prefix notation (the operator appears before its operand), while binary operators use infix notation (the operator appears between its operands).
 
-> **Why do I need to define determinism and commutativity for an operator?** <br>These properties are used by various optimization techniques in making informative decisions to reduce computation. For example, the optimizer may resolve `(x + y) - (y + x)` to a constant expression `0`, eliminating variable resolution completely for the given expression.
+> **Why do I need to define function flags for an operator?** <br>Function flags are used by various optimization techniques in making informative decisions in reducing computation. For example, the optimizer may resolve `(x + y) - (y + x)` to a constant expression `0`, eliminating variable resolution completely for the given expression if appropriate function flags are set. Learn more about function flags on the [function](https://github.com/Muqsit/arithmexp/wiki/Function) page.
