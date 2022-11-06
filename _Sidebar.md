@@ -1,5 +1,5 @@
 ## Quick Start
-[Installation](https://github.com/Muqsit/arithmexp/wiki/Installation)
+1. [Installation](https://github.com/Muqsit/arithmexp/wiki/Installation)
 
 ## Documentation Notes
 1. [Constant](https://github.com/Muqsit/arithmexp/wiki/Constant)<br>
