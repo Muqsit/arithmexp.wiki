@@ -39,7 +39,7 @@ $parser->parse("sum(sum(x, y))")->evaluate($vars); // int(3)
 $parser->parse("sum(sum(x, y), sum(x), sum(y))")->evaluate($vars); // int(6)
 ```
 
-The capability of macros to manipulate tokens within a macro-call make macros powerful. As such, macros can reduce the evaluation overhead by preprocessing tokens and shaping how they must be evaluated. However, defining a macro is more complex than a simple function.
+The capability of macros to manipulate tokens within a macro-call make macros powerful. As such, macros can reduce the evaluation overhead by preprocessing tokens and shaping how they must be evaluated. Furthermore, optimizers can more effectively apply their methods when a macro such as `sqrt(x) => x ** 0.5` is executed (with optimizations, `sqrt(x) / (x ** 0.5)` gets resolved to a `ConstantExpression(value: 1.0)`). However, defining a macro is more complex than a simple function.
 - The return value of the _resolver_ must either be `null` or a non-empty array.
 - The return value of the _resolver_ must be a postfix-formatted array of tokens (all available tokens are listed under the [muqsit/arithmexp/token](https://github.com/Muqsit/arithmexp/tree/master/src/muqsit/arithmexp/token) namespace)
   ```php
