@@ -2,9 +2,10 @@
 [Installation](https://github.com/Muqsit/arithmexp/wiki/Installation)
 
 ## Documentation Notes
-[Constant](https://github.com/Muqsit/arithmexp/wiki/Constant)<br>
-[Function](https://github.com/Muqsit/arithmexp/wiki/Function)<br>
-[Operator](https://github.com/Muqsit/arithmexp/wiki/Operator)<br>
-[Variable](https://github.com/Muqsit/arithmexp/wiki/Variable)<br>
-[Expression Optimization](https://github.com/Muqsit/arithmexp/wiki/Expression-Optimization)<br>
-[Implementation Internals](https://github.com/Muqsit/arithmexp/wiki/Implementation)
+1. [Constant](https://github.com/Muqsit/arithmexp/wiki/Constant)<br>
+2. [Function](https://github.com/Muqsit/arithmexp/wiki/Function)<br>
+3. [Macro](https://github.com/Muqsit/arithmexp/wiki/Macro)<br>
+4. [Operator](https://github.com/Muqsit/arithmexp/wiki/Operator)<br>
+5. [Variable](https://github.com/Muqsit/arithmexp/wiki/Variable)<br>
+6. [Expression Optimization](https://github.com/Muqsit/arithmexp/wiki/Expression-Optimization)<br>
+7. [Implementation Internals](https://github.com/Muqsit/arithmexp/wiki/Implementation)
