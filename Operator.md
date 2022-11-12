@@ -51,6 +51,6 @@ $parser->parse("3..5")->evaluate(); // may be 4
 $parser->parse("3..5")->evaluate(); // may be 5
 $parser->parse("^5")->evaluate(); // 0.2
 ```
-Unary operators use prefix notation (the operator appears before its operand), while binary operators use infix notation (the operator appears between its operands).
+Unary operators use prefix notation (the operator appears before its operand), while binary operators use infix notation (the operator appears between its operands). Operators may be registered as [function-like macros](https://github.com/Muqsit/arithmexp/wiki/Macro) (instead of closures as done above) by passing a `MacroFunctionInfo` instead of a `SimpleFunctionInfo`.
 
 > **Why do I need to define function flags for an operator?** <br>Function flags are used by various optimization techniques in making informative decisions in reducing computation. For example, the optimizer may resolve `(x + y) - (y + x)` to a constant expression `0`, eliminating variable resolution completely for the given expression if appropriate function flags are set. Learn more about function flags on the [function](https://github.com/Muqsit/arithmexp/wiki/Function) page.
