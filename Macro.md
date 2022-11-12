@@ -12,7 +12,7 @@ $registry = $parser->getFunctionRegistry();
 $registry->registerMacro(
 	"sum",
 	fn(int|float ...$nums) : int|float => array_sum($nums),
-	function(Parser $parser, string $expression, FunctionCallToken $token, array $args) : ?array{
+	function(Parser $parser, string $expression, Token $token, string $function_name, int $argument_count, array $args) : ?array{
 		if(count($args) === 0){
 			throw ParseException::unresolvableFcallTooLessParams($expression, $token->getPos(), 1, 0);
 		}
