@@ -30,16 +30,20 @@ $bop_registry->register(new SimpleBinaryOperator(
 	"Random Value", // <- name
 	BinaryOperatorPrecedence::EXPONENTIAL,
 	RightBinaryOperatorAssignment::instance(),
-	static fn(int $x, int $y) : int => mt_rand($x, $y), // <- computer
-	0 // <- function flags
+	SimpleFunctionInfo::from(
+		static fn(int $x, int $y) : int => mt_rand($x, $y), // <- computer
+		0 // <- function flags
+	)
 ));
 
 $uop_registry = $parser->getOperatorManager()->getUnaryRegistry();
 $uop_registry->register(new SimpleUnaryOperator(
 	"^", // <- symbol
 	"Reciprocal", // <- name
-	static fn(int|float $x) : int|float => 1 / $x, // <- computer
-	0 // <- function flags
+	SimpleFunctionInfo::from(
+		static fn(int|float $x) : int|float => 1 / $x, // <- computer
+		0 // <- function flags
+	)
 ));
 
 $parser->parse("3..5")->evaluate(); // may be 3
