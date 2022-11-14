@@ -46,4 +46,4 @@ for each <b>token</b> in <b>postfixTokens</b> do
 return <b>value</b>
 </pre>
 
-It is possible for an expression to completely skip postfix expression evaluation and yield the value directly. An expression such as `3 - 2` or `x / x` is precomputed during parsing and is resolved to a [`ConstantExpression`](https://github.com/Muqsit/arithmexp/blob/master/src/muqsit/arithmexp/expression/ConstantExpression.php) which merely returns the value `1` during evaluation without traversing any token whatsoever.
+It is possible for an expression to completely skip postfix expression evaluation and yield the value directly when the parser is built using optimizations (i.e., `Parser::createDefault()` instead of `Parser::createUnoptimized()`). An expression such as `3 - 2` or `x / x` is precomputed during parsing and is resolved to a [`ConstantExpression`](https://github.com/Muqsit/arithmexp/blob/master/src/muqsit/arithmexp/expression/ConstantExpression.php) and directly returns the value `1` during evaluation without traversing any token whatsoever.
