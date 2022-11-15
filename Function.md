@@ -1,12 +1,12 @@
 A function is identified by its unique name. Every function has any non-negative number of inputs and a numeric output. The inputs and outputs are either a `float` type, an `int` type or a `number` type (i.e., `int|float`).
 
 ## Function Definition
-A function may be registered for a given parser before expressions are parsed by invoking `FunctionRegistry::register()`.
+A function may be registered for a given parser before expressions are parsed by invoking `FunctionRegistry::registerFunction()`.
 ```php
 $registry = $parser->getFunctionRegistry();
-$registry->register("intp1", static fn(int $x) : int => $x + 1);
-$registry->register("num2", static fn(float $x) : float => $x * 2);
-$registry->register("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x1 * $y1 + $x2 * $y2));
+$registry->registerFunction("intp1", static fn(int $x) : int => $x + 1);
+$registry->registerFunction("num2", static fn(float $x) : float => $x * 2);
+$registry->registerFunction("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x1 * $y1 + $x2 * $y2));
 
 $parser->parse("intp1(2)")->evaluate(); // 3
 $parser->parse("num2(num2(2))")->evaluate(); // 8
@@ -23,13 +23,13 @@ Functions accept any number of numeric inputs (including a varying number of inp
 ### Commutative Functions
 A function may be registered as _commutative_, meaning it yields the same output regardless of the order of input parameters. For example, the built-in function `min` is registered as _commutative_ because `min(1, 2, 3) === min(3, 1, 2) === min(1, 3, 2)...`. The commutative property is an optimization hint which allows the optimizer to precompute a value such as `min(x, y) - min(y, x)` into `0` during the parsing stage. To define a commutative function, the flag `FunctionFlags::COMMUTATIVE` must be set at the time of registration.
 ```php
-$registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, FunctionFlags::COMMUTATIVE);
+$registry->registerFunction("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, FunctionFlags::COMMUTATIVE);
 ```
 
 ### Deterministic Functions
 A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To define a deterministic function, the flag `FunctionFlags::DETERMINISTIC` must be set at the time of registration.
 ```php
-$registry->register("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, FunctionFlags::COMMUTATIVE | FunctionFlags::DETERMINISTIC);
+$registry->registerFunction("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, FunctionFlags::COMMUTATIVE | FunctionFlags::DETERMINISTIC);
 ```
 Function calls to deterministic functions having deterministic inputs are computed during the _parsing_ stage rather than the _evaluation_ stage. Some of the example instances of this optimization are listed below:
 - The expression `max(sum(2, 3), sum(4, 5))` is pre-computed as `9`. The functions `max()` and `sum()` are invoked only during the parsing stage and no function call occurs during evaluation.
@@ -39,7 +39,7 @@ Function calls to deterministic functions having deterministic inputs are comput
 ### Idempotent Functions
 A function may be registered as _idempotent_ so that applying the same function multiple times on the same parameter has no change on the initially computed result (i.e., `f(f(x)) === f(x)`). To define an idempotent function, the flag `FunctionFlags::IDEMPOTENT` must be set at the time of registration.
 ```php
-$registry->register("modulus", static fn(int|float $x) : int|float => abs($x), FunctionFlags::IDEMPOTENT);
+$registry->registerFunction("modulus", static fn(int|float $x) : int|float => abs($x), FunctionFlags::IDEMPOTENT);
 ```
 Multiple function calls to idempotent functions are reduced based on their commutative property. If an idempotent function is non-commutative, only instances of `f(f(x))` are transformed to `f(x)` (this also includes `f(f(f(x))), f(f(f(f(x)))), ...`). Below are some examples on the behaviour of optimizing a non-commutative idempotent function — `round()`:
 - `round(round(x))`, `round(round(round(x)))`, `...` are transformed to `round(x)`
@@ -89,7 +89,6 @@ Below is a list of functions provided by `arithmexp` out-of-the-box. These funct
 - [`fdiv(number num1, number num2) : float`](https://www.php.net/manual/en/function.fdiv.php) — Divides two numbers, according to IEEE 754
 - [`floor(number num) : float`](https://www.php.net/manual/en/function.floor.php) — Round fractions down
 - [`fmod(number num1, number num2) : float`](https://www.php.net/manual/en/function.fmod.php) — Returns the floating point remainder (modulo) of the division of the arguments
-- [`getrandmax() : int`](https://www.php.net/manual/en/function.getrandmax.php) — Show largest possible random value
 - [`hypot(number x, number y) : float`](https://www.php.net/manual/en/function.hypot.php) — Calculate the length of the hypotenuse of a right-angle triangle
 - [`intdiv(int num1, int num2) : int`](https://www.php.net/manual/en/function.intdiv.php) — Integer division
 - [`lcg_value() : float`](https://www.php.net/manual/en/function.lcg-value.php) — Combined linear congruential generator
@@ -99,11 +98,10 @@ Below is a list of functions provided by `arithmexp` out-of-the-box. These funct
 - [`max(number ...values) : number`](https://www.php.net/manual/en/function.max.php) — Find highest value
 - [`min(number ...values) : number`](https://www.php.net/manual/en/function.min.php) — Find lowest value
 - [`mt_getrandmax() : int`](https://www.php.net/manual/en/function.mt-getrandmax.php) — Show largest possible random value
-- [`mt_rand(int min, int max) : int`](https://www.php.net/manual/en/function.mt-rand.php) — Generate a random value via the Mersenne Twister Random Number Generator
+- [`mt_rand() : int`](https://www.php.net/manual/en/function.mt-rand.php) | [`mt_rand(int min, int max) : int`](https://www.php.net/manual/en/function.mt-rand.php) — Generate a random value via the Mersenne Twister Random Number Generator
 - [`pi() : float`](https://www.php.net/manual/en/function.pi.php) — Get value of pi
 - [`pow(number num, number exponent) : number`](https://www.php.net/manual/en/function.pow.php) — Exponential expression
 - [`rad2deg(number num) : float`](https://www.php.net/manual/en/function.rad2deg.php) — Converts the radian number to the equivalent number in degrees
-- [`rand(int min, int max) : int`](https://www.php.net/manual/en/function.rand.php) — Generate a random integer
 - [`round(number num, int precision = 0, int mode = PHP_ROUND_HALF_UP) : float`](https://www.php.net/manual/en/function.round.php) — Rounds a float
 - [`sin(number num) : float`](https://www.php.net/manual/en/function.sin.php) — Sine
 - [`sinh(number num) : float`](https://www.php.net/manual/en/function.sinh.php) — Hyperbolic sine
