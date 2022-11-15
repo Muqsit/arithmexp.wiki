@@ -1,6 +1,6 @@
 A macro maps a set of inputs to executable output tokens. In `arithmexp`, macros come in two kinds — function-like macros and object-like macros.
 
-## Function-like Macros
+## Function-like Macro
 Function-like macros look and work in ways similar to a [function](https://github.com/Muqsit/arithmexp/wiki/Function) (in writing, a function-like macro call is indistinguishable from a function call). In `arithmexp`, a function-like macro consists of the following attributes:
 1. **Identifier**: A unique name given to the macro
 2. **Base**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that defines the macro call's signature and acts as a fallback function call
@@ -42,7 +42,7 @@ $parser->parse("sum(sum(x, y))")->evaluate($vars); // int(3)
 $parser->parse("sum(sum(x, y), sum(x), sum(y))")->evaluate($vars); // int(6)
 ```
 
-## Object-like Macros
+## Object-like Macro
 Object-like macros are simply an identifier that resolves into executable tokens (in writing, an object-like macro call is indistinguishable from a constant or a variable). An object-like macro consists of the following attributes:
 1. **Identifier**: A unique name given to the macro
 2. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an array of [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input arguments, and returns an array of tokens.
