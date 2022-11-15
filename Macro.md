@@ -1,15 +1,18 @@
-A macro is a function that maps a set of inputs to an executable output. Macros work in ways similar to a [function](https://github.com/Muqsit/arithmexp/wiki/Function) (in writing, a macro call is indistinguishable from a function call). In `arithmexp`, a macro consists of the following attributes:
+A macro maps a set of inputs to an executable output. Macros come in two kinds — function-like macros and object-like macros.
+
+## Function-like Macros
+Function-like macros work in ways similar to a [function](https://github.com/Muqsit/arithmexp/wiki/Function) (in writing, a function-like macro call is indistinguishable from a function call). In `arithmexp`, a function-like macro consists of the following attributes:
 1. **Identifier**: A unique name given to the macro
 2. **Base**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that defines the macro call's signature and acts as a fallback function call
 3. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an array of [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input arguments, and returns an array of tokens, or null to fallback to a function call
 4. **Flags**: A `FunctionFlags` bitmask (learn more about function flags on the [function](https://github.com/Muqsit/arithmexp/wiki/Function) page)
 
-Similar to a function call, the _identifier_ property is used when executing a macro call. A macro's _resolver_ is executed during the parsing stage, and returns an array of replacement tokens to substitute the macro call with, or alternatively `null` to substitute the macro call with a function call to its _base_ function.
+Similar to a function call, the _identifier_ property is used when specifying the macro call. The macro's _resolver_ is executed during the parsing stage, and returns an array of replacement tokens to substitute the macro call with, or alternatively `null` to substitute the macro call with a function call to its _base_ function.
 
-A macro may be registered for a given parser before expressions are parsed by invoking `FunctionRegistry::registerMacro()`.
+A macro may be registered for a given parser before expressions are parsed by invoking `MacroRegistry::registerFunction()`.
 ```php
-$registry = $parser->getFunctionRegistry();
-$registry->registerMacro(
+$registry = $parser->getMacroRegistry();
+$registry->registerFunction(
 	"sum",
 	fn(int|float ...$nums) : int|float => array_sum($nums),
 	function(Parser $parser, string $expression, Token $token, string $function_name, int $argument_count, array $args) : ?array{
