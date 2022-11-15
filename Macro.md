@@ -42,7 +42,7 @@ $parser->parse("sum(sum(x, y))")->evaluate($vars); // int(3)
 $parser->parse("sum(sum(x, y), sum(x), sum(y))")->evaluate($vars); // int(6)
 ```
 
-## Object-like macros
+## Object-like Macros
 Object-like macros are simply an identifier that resolves into executable tokens (in writing, an object-like macro call is indistinguishable from a constant or a variable). An object-like macro consists of the following attributes:
 1. **Identifier**: A unique name given to the macro
 2. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an array of [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input arguments, and returns an array of tokens.
@@ -51,6 +51,7 @@ An object-like macro may be registered for a given parser before expressions are
 ```php
 $registry = $parser->getMacroRegistry();
 $registry->registerObject("default", fn(Parser $parser, string $expression, IdentifierToken $token) : array => [
+	// resolves to "2 + 3"
 	new NumericLiteralToken($token->getPos(), 2),
 	new NumericLiteralToken($token->getPos(), 3),
 	new BinaryOperatorToken($token->getPos(), "+"),
