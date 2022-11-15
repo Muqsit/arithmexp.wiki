@@ -1,7 +1,7 @@
-A macro maps a set of inputs to an executable output. Macros come in two kinds — function-like macros and object-like macros.
+A macro maps a set of inputs to executable output tokens. In `arithmexp`, macros come in two kinds — function-like macros and object-like macros.
 
 ## Function-like Macros
-Function-like macros work in ways similar to a [function](https://github.com/Muqsit/arithmexp/wiki/Function) (in writing, a function-like macro call is indistinguishable from a function call). In `arithmexp`, a function-like macro consists of the following attributes:
+Function-like macros look and work in ways similar to a [function](https://github.com/Muqsit/arithmexp/wiki/Function) (in writing, a function-like macro call is indistinguishable from a function call). In `arithmexp`, a function-like macro consists of the following attributes:
 1. **Identifier**: A unique name given to the macro
 2. **Base**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that defines the macro call's signature and acts as a fallback function call
 3. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an array of [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input arguments, and returns an array of tokens, or null to fallback to a function call
@@ -9,7 +9,7 @@ Function-like macros work in ways similar to a [function](https://github.com/Muq
 
 Similar to a function call, the _identifier_ property is used when specifying the macro call. The macro's _resolver_ is executed during the parsing stage, and returns an array of replacement tokens to substitute the macro call with, or alternatively `null` to substitute the macro call with a function call to its _base_ function.
 
-A macro may be registered for a given parser before expressions are parsed by invoking `MacroRegistry::registerFunction()`.
+A function-like macro may be registered for a given parser before expressions are parsed by invoking `MacroRegistry::registerFunction()`.
 ```php
 $registry = $parser->getMacroRegistry();
 $registry->registerFunction(
@@ -41,6 +41,24 @@ $parser->parse("sum(x, y)")->evaluate($vars); // int(3)
 $parser->parse("sum(sum(x, y))")->evaluate($vars); // int(3)
 $parser->parse("sum(sum(x, y), sum(x), sum(y))")->evaluate($vars); // int(6)
 ```
+
+## Object-like macros
+Object-like macros are simply an identifier that resolves into executable tokens (in writing, an object-like macro call is indistinguishable from a constant or a variable). An object-like macro consists of the following attributes:
+1. **Identifier**: A unique name given to the macro
+2. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an array of [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input arguments, and returns an array of tokens.
+
+An object-like macro may be registered for a given parser before expressions are parsed by invoking `MacroRegistry::registerObject()`.
+```php
+$registry = $parser->getMacroRegistry();
+$registry->registerObject("default", fn(Parser $parser, string $expression, IdentifierToken $token) : array => [
+	new NumericLiteralToken($token->getPos(), 2),
+	new NumericLiteralToken($token->getPos(), 3),
+	new BinaryOperatorToken($token->getPos(), "+"),
+]);
+$parser->parse("default + 1")->evaluate(); // int(6)
+```
+
+***
 
 The capability of macros to manipulate tokens within a macro-call make macros powerful. As such, macros can reduce the evaluation overhead by preprocessing tokens and shaping how they must be evaluated. Furthermore, optimizers can more effectively apply their methods when a macro such as `sqrt(x) => x ** 0.5` is executed (with optimizations, `sqrt(x) / (x ** 0.5)` gets resolved to a `ConstantExpression(value: 1.0)`). However, defining a macro is more complex than a simple function. A macro resolver must adhere to the following:
 - The return value of the _resolver_ must either be `null` or a non-empty array.
