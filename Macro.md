@@ -1,4 +1,4 @@
-A macro is a function that maps a set of inputs to an output. Macros work in ways similar to a [function](https://github.com/Muqsit/arithmexp/wiki/Function) (in writing, a macro call is indistinguishable from a function call). In `arithmexp`, a macro consists of the following attributes:
+A macro is a function that maps a set of inputs to an executable output. Macros work in ways similar to a [function](https://github.com/Muqsit/arithmexp/wiki/Function) (in writing, a macro call is indistinguishable from a function call). In `arithmexp`, a macro consists of the following attributes:
 1. **Identifier**: A unique name given to the macro
 2. **Base**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that defines the macro call's signature and acts as a fallback function call
 3. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an array of [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input arguments, and returns an array of tokens, or null to fallback to a function call
