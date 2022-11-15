@@ -4,7 +4,7 @@ A macro maps a set of inputs to executable output tokens. In `arithmexp`, macros
 Function-like macros look and work in ways similar to a [function](https://github.com/Muqsit/arithmexp/wiki/Function) (in writing, a function-like macro call is indistinguishable from a function call). In `arithmexp`, a function-like macro consists of the following attributes:
 1. **Identifier**: A unique name given to the macro
 2. **Base**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that defines the macro call's signature and acts as a fallback function call
-3. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an array of [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input arguments, and returns an array of tokens, or null to fallback to a function call
+3. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input, and returns an array of tokens, or null to fallback to a function call
 4. **Flags**: A `FunctionFlags` bitmask (learn more about function flags on the [function](https://github.com/Muqsit/arithmexp/wiki/Function) page)
 
 Similar to a function call, the _identifier_ property is used when specifying the macro call. The macro's _resolver_ is executed during the parsing stage, and returns an array of replacement tokens to substitute the macro call with, or alternatively `null` to substitute the macro call with a function call to its _base_ function.
@@ -45,7 +45,7 @@ $parser->parse("sum(sum(x, y), sum(x), sum(y))")->evaluate($vars); // int(6)
 ## Object-like Macro
 Object-like macros are simply an identifier that resolves into executable tokens (in writing, an object-like macro call is indistinguishable from a constant or a variable). An object-like macro consists of the following attributes:
 1. **Identifier**: A unique name given to the macro
-2. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that takes in an array of [tokens](https://github.com/Muqsit/arithmexp/wiki/Implementation#tokens) as its input arguments, and returns an array of tokens.
+2. **Resolver**: A [`Closure`](https://www.php.net/manual/en/class.closure.php) that returns an array of tokens.
 
 An object-like macro may be registered for a given parser before expressions are parsed by invoking `MacroRegistry::registerObject()`.
 ```php
