@@ -2,10 +2,10 @@ A constant is an identifier that is mapped to a numeric value. All constants are
 > A valid constant name starts with a letter or underscore, followed by any number of letters, numbers, or underscores.
 
 ## Constant Definition
-A constant may be registered for a given parser before expressions are parsed by invoking `ConstantRegistry::register()`.
+A constant may be registered for a given parser before expressions are parsed by invoking `ConstantRegistry::registerLabel()`.
 ```php
 $registry = $parser->getConstantRegistry();
-$registry->register("myconstant", 10);
+$registry->registerLabel("myconstant", 10);
 
 $parser->parse("myconstant * 2")->evaluate(); // 20
 $parser->parse("min(myconstant, 12)")->evaluate(); // 10
