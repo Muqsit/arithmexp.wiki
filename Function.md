@@ -102,7 +102,7 @@ Below is a list of functions provided by `arithmexp` out-of-the-box. These funct
 - [`pi() : float`](https://www.php.net/manual/en/function.pi.php) — Get value of pi
 - [`pow(number num, number exponent) : number`](https://www.php.net/manual/en/function.pow.php) — Exponential expression
 - [`rad2deg(number num) : float`](https://www.php.net/manual/en/function.rad2deg.php) — Converts the radian number to the equivalent number in degrees
-- [`round(number num, int precision = 0, int mode = PHP_ROUND_HALF_UP) : float`](https://www.php.net/manual/en/function.round.php) — Rounds a float
+- [`round(number num, int precision = 0, int mode = HALF_UP) : float`](https://www.php.net/manual/en/function.round.php) — Rounds a float (available `mode` constants: `HALF_UP`, `HALF_DOWN`, `HALF_ODD`, `HALF_EVEN`)
 - [`sin(number num) : float`](https://www.php.net/manual/en/function.sin.php) — Sine
 - [`sinh(number num) : float`](https://www.php.net/manual/en/function.sinh.php) — Hyperbolic sine
 - [`sqrt(number num) : float`](https://www.php.net/manual/en/function.sqrt.php) — Square root
