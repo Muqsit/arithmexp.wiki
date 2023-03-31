@@ -20,5 +20,5 @@ projects:
     path: ""
 +   libs:
 +     - src: muqsit/arithmexp/Parser
-+       version: ^0.0.7
++       version: ^0.1.29
 ```
