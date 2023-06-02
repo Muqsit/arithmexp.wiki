@@ -3,7 +3,7 @@ A function is identified by its unique name. Every function has any non-negative
 ## Function Definition
 A function may be registered for a given parser before expressions are parsed by invoking `FunctionRegistry::registerFunction()`.
 ```php
-$registry = $parser->getFunctionRegistry();
+$registry = $parser->function_registry;
 $registry->registerFunction("intp1", static fn(int $x) : int => $x + 1);
 $registry->registerFunction("num2", static fn(float $x) : float => $x * 2);
 $registry->registerFunction("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x1 * $y1 + $x2 * $y2));
