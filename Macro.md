@@ -11,7 +11,7 @@ Similar to a function call, the _identifier_ property is used when specifying th
 
 A function-like macro may be registered for a given parser before expressions are parsed by invoking `MacroRegistry::registerFunction()`.
 ```php
-$registry = $parser->getMacroRegistry();
+$registry = $parser->macro_registry;
 $registry->registerFunction(
 	"sum",
 	fn(int|float ...$nums) : int|float => array_sum($nums),
