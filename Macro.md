@@ -49,7 +49,7 @@ Object-like macros are simply an identifier that resolves into executable tokens
 
 An object-like macro may be registered for a given parser before expressions are parsed by invoking `MacroRegistry::registerObject()`.
 ```php
-$registry = $parser->getMacroRegistry();
+$registry = $parser->macro_registry;
 $registry->registerObject("default", fn(Parser $parser, string $expression, IdentifierToken $token) : array => [
 	// resolves to "2 + 3"
 	new NumericLiteralToken($token->getPos(), 2),
