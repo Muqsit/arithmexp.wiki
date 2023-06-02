@@ -24,7 +24,7 @@ Below is a table of operators in ascending order of precedence.
 ## Operator Definition
 An operator may be registered for a given parser before expressions are parsed by invoking `BinaryOperatorRegistry::register()` to register a binary operator, or `UnaryOperatorRegistry::register()` to register a unary operator.
 ```php
-$bop_registry = $parser->getOperatorManager()->getBinaryRegistry();
+$bop_registry = $parser->operator_manager->binary_registry;
 $bop_registry->register(new SimpleBinaryOperator(
 	"..", // <- symbol
 	"Random Value", // <- name
@@ -36,7 +36,7 @@ $bop_registry->register(new SimpleBinaryOperator(
 	)
 ));
 
-$uop_registry = $parser->getOperatorManager()->getUnaryRegistry();
+$uop_registry = $parser->operator_manager->unary_registry;
 $uop_registry->register(new SimpleUnaryOperator(
 	"^", // <- symbol
 	"Reciprocal", // <- name
