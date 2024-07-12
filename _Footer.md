@@ -1,1 +1,1 @@
-<p align="center">Test out <code>arithmexp</code> on the <a href="https://arithmexp.pages.dev/"><b>demo site</b></a>!</p>
+<p align="center">Try out <code>arithmexp</code> on the <a href="https://arithmexp.pages.dev/"><b>demo site</b></a>!</p>
