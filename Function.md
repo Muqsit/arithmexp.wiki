@@ -33,7 +33,7 @@ $registry->registerFunction("sum", static fn(int|float $x, int|float $y) : int|f
 ### Deterministic Functions
 A function may be registered as _deterministic_ so that it is expected to return the same result for the same set of inputs (the meaning of _deterministic_ here is the same as it's meaning in the context of SQL). To define a deterministic function, the flag `FunctionFlags::DETERMINISTIC` must be set at the time of registration.
 ```php
-$registry->registerFunction("sum", static fn(int|float $x, int|float $y) : int|float => $x + $y, FunctionFlags::COMMUTATIVE | FunctionFlags::DETERMINISTIC);
+$registry->registerFunction("sum", static fn(int|float|bool $x, int|float|bool $y) : int|float|bool => $x + $y, FunctionFlags::COMMUTATIVE | FunctionFlags::DETERMINISTIC);
 ```
 Function calls to deterministic functions having deterministic inputs are computed during the _parsing_ stage rather than the _evaluation_ stage. Some of the example instances of this optimization are listed below:
 - The expression `max(sum(2, 3), sum(4, 5))` is pre-computed as `9`. The functions `max()` and `sum()` are invoked only during the parsing stage and no function call occurs during evaluation.
