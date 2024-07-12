@@ -39,7 +39,7 @@ Below is a table of operators in ascending order of precedence.
 | Non-Associative   | `>` `>=` `<` `<=`      |
 | Non-Associative   | `==` `!=` `===` `!==`  |
 | Left-associative  | `&&`                   |
-| Left-associative  | `||`                   |
+| Left-associative  | `\|\|`                   |
 | Left-associative  | `and`                  |
 | Left-associative  | `xor`                  |
 | Left-associative  | `or`                   |
