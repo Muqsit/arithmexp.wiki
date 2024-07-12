@@ -1,4 +1,4 @@
-A function is identified by its unique name. Every function has any non-negative number of inputs and a numeric output. The inputs and outputs are either a `float` type, an `int` type or a `number` type (i.e., `int|float`).
+A function is identified by its unique name. Every function has any non-negative number of inputs and a numeric or boolean output. The inputs and outputs are either a `float` type, an `int` type or a `bool` type (i.e., `int|float|bool`).
 
 ## Function Definition
 A function may be registered for a given parser before expressions are parsed by invoking `FunctionRegistry::registerFunction()`.
@@ -7,18 +7,22 @@ $registry = $parser->function_registry;
 $registry->registerFunction("intp1", static fn(int $x) : int => $x + 1);
 $registry->registerFunction("num2", static fn(float $x) : float => $x * 2);
 $registry->registerFunction("dist2d", static fn(float $x1, float $y1, float $x2, float $y2) : float => sqrt($x1 * $y1 + $x2 * $y2));
+$registry->registerFunction("is_valid_level", static fn(int $level) : bool => $level >= 1 && $level <= 5);
 
 $parser->parse("intp1(2)")->evaluate(); // 3
 $parser->parse("num2(num2(2))")->evaluate(); // 8
 $parser->parse("dist2d(2, 3, 4, 5)")->evaluate(); // 5.0990195135927845
+$parser->parse("is_valid_level(4)")->evaluate(); // true
 ```
-Functions accept any number of numeric inputs (including a varying number of inputs (variadic)), and return a numeric output. Below are some examples of valid function signatures:
+Functions accept any number of numeric or boolean inputs (including a varying number of inputs (variadic)), and return a numeric or a boolean output. Below are some examples of valid function signatures:
 - `fn() : int`
 - `fn() : float`
 - `fn() : int|float`
+- `fn() : int|float|bool`
 - `fn(int $x, int|float $y) : int`
 - `fn(int ...$values) : float`
 - `fn(int $x, int $y, float ...$values) : float`
+- `fn(int|bool $value) : float`
 
 ### Commutative Functions
 A function may be registered as _commutative_, meaning it yields the same output regardless of the order of input parameters. For example, the built-in function `min` is registered as _commutative_ because `min(1, 2, 3) === min(3, 1, 2) === min(1, 3, 2)...`. The commutative property is an optimization hint which allows the optimizer to precompute a value such as `min(x, y) - min(y, x)` into `0` during the parsing stage. To define a commutative function, the flag `FunctionFlags::COMMUTATIVE` must be set at the time of registration.
@@ -80,6 +84,7 @@ Below is a list of functions provided by `arithmexp` out-of-the-box. These funct
 - [`atan2(number y, number x) : float`](https://www.php.net/manual/en/function.atan2.php) — Arc tangent of two variables
 - [`atan(number num) : float`](https://www.php.net/manual/en/function.atan.php) — Arc tangent
 - [`atanh(number num) : float`](https://www.php.net/manual/en/function.atanh.php) — Inverse hyperbolic tangent
+- [`boolval(mixed value) : bool`](https://www.php.net/manual/en/function.boolval.php) — Get the boolean value of a variable
 - [`ceil(number num) : float`](https://www.php.net/manual/en/function.ceil.php) — Round fractions up
 - [`cos(number num) : float`](https://www.php.net/manual/en/function.cos.php) — Cosine
 - [`cosh(number num) : float`](https://www.php.net/manual/en/function.cosh.php) — Hyperbolic cosine
@@ -87,10 +92,17 @@ Below is a list of functions provided by `arithmexp` out-of-the-box. These funct
 - [`exp(number num) : float`](https://www.php.net/manual/en/function.exp.php) — Calculates the exponent of e
 - [`expm1(number num) : float`](https://www.php.net/manual/en/function.expm1.php) — Returns exp(number) - 1, computed in a way that is accurate even when the value of number is close to zero
 - [`fdiv(number num1, number num2) : float`](https://www.php.net/manual/en/function.fdiv.php) — Divides two numbers, according to IEEE 754
+- [`floatval(mixed value) : float`](https://www.php.net/manual/en/function.floatval.php) — Get float value of a variable
 - [`floor(number num) : float`](https://www.php.net/manual/en/function.floor.php) — Round fractions down
 - [`fmod(number num1, number num2) : float`](https://www.php.net/manual/en/function.fmod.php) — Returns the floating point remainder (modulo) of the division of the arguments
 - [`hypot(number x, number y) : float`](https://www.php.net/manual/en/function.hypot.php) — Calculate the length of the hypotenuse of a right-angle triangle
 - [`intdiv(int num1, int num2) : int`](https://www.php.net/manual/en/function.intdiv.php) — Integer division
+- [`intval(mixed value, int base = 10) : int`](https://www.php.net/manual/en/function.intval.php) — Get the integer value of a variable
+- [`is_bool(mixed value) : bool`](https://www.php.net/manual/en/function.is-bool.php) — Finds out whether a variable is a boolean
+- [`is_float(mixed value) : bool`](https://www.php.net/manual/en/function.is-float.php) — Finds whether the type of a variable is float
+- [`is_finite(number value) : bool`](https://www.php.net/manual/en/function.is-finite.php) — Checks whether a float is finite
+- [`is_infinite(number value) : bool`](https://www.php.net/manual/en/function.is-infinite.php) — Checks whether a float is infinite
+- [`is_nan(number value) : bool`](https://www.php.net/manual/en/function.is-nan.php) — Checks whether a float is NAN
 - [`lcg_value() : float`](https://www.php.net/manual/en/function.lcg-value.php) — Combined linear congruential generator
 - [`log10(number num) : float`](https://www.php.net/manual/en/function.log10.php) — Base-10 logarithm
 - [`log1p(number num) : float`](https://www.php.net/manual/en/function.log1p.php) — Returns log(1 + number), computed in a way that is accurate even when the value of number is close to zero
