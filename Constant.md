@@ -1,4 +1,4 @@
-A constant is an identifier that is mapped to a numeric value. All constants are case-sensitive and their value is immutable, i.e., their value cannot be changed after an expression has been parsed (`Parser::parse()`). A valid constant name conforms to [PHP's constant expression definition](https://www.php.net/manual/en/language.constants.php):
+A constant is an identifier that is mapped to a numeric or a boolean value. All constants are case-sensitive and their value is immutable, i.e., their value cannot be changed after an expression has been parsed (`Parser::parse()`). A valid constant name conforms to [PHP's constant expression definition](https://www.php.net/manual/en/language.constants.php):
 > A valid constant name starts with a letter or underscore, followed by any number of letters, numbers, or underscores.
 
 ## Constant Definition
