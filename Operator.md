@@ -26,20 +26,24 @@
 | `+`      | Unary Positive                        |
 
 ## Operator Precedence
-Operator precedence in `arithmexp` is at par with [PHP's arithmetic operator precedence](https://www.php.net/manual/en/language.operators.precedence.php). Precedence of binary operators is governed by two attributes — a priority value (an integer), and associativity (left-associative or right-associative). If an operator `~` is left-associative, then `x ~ y ~ z` will be computed as `(x ~ y) ~ z`. If the operator were right-associative, the expression would be computed as `x ~ (y ~ z)`. While there seems to be no difference in the resulting value due to associativity type in the given expression, this may not always be the case. For example, when multiple operators differing by commutativity are given the same precedence (such as in `x - y + z` where `+` and `-` are given the same precedence and are left-associative), the expression `7 - 6 + 5` would evaluate as `(7 - 6) + 5` = `6` instead of `7 - (6 + 5)` = `-4`. You can read more about operator associativity [here](https://en.wikipedia.org/wiki/Operator_associativity).
+Operator precedence in `arithmexp` is at par with [PHP's arithmetic operator precedence](https://www.php.net/manual/en/language.operators.precedence.php). Precedence of binary operators is governed by two attributes — a priority value (an integer), and associativity (left-associative or right-associative). If an operator `~` is left-associative, then `x ~ y ~ z` will be computed as `(x ~ y) ~ z`. If the operator were right-associative, the expression would be computed as `x ~ (y ~ z)`.
+
+While there appears to be no difference in the resulting value due to associativity type in the given expression, this may not always be the case. For example, when multiple operators differing by commutativity are given the same precedence (such as in `x - y + z` where `+` and `-` are given the same precedence and are left-associative), the expression `7 - 6 + 5` would evaluate as `(7 - 6) + 5` = `6` instead of `7 - (6 + 5)` = `-4`. You may read more about operator associativity [here](https://en.wikipedia.org/wiki/Operator_associativity).
+
+Associativity of non-associative operators cannot be implicitly determined. The expression `a == b == c` will not be parsed (an exception is thrown), while the expressions `a == (b == c)` and `(a == b) == c` are valid.
 
 Below is a table of operators in ascending order of precedence.
 | Associativity     | Operators              |
 | ----------------- | ---------------------- |
 | Right-associative | `**`                   |
 | N/A               | `+` `-` (unary)        |
-| N/A               | `!` (unary)            |
+| N/A               | `!`                    |
 | Left-associative  | `*` `/` `%`            |
 | Left-associative  | `+` `-` (binary)       |
 | Non-Associative   | `>` `>=` `<` `<=`      |
 | Non-Associative   | `==` `!=` `===` `!==`  |
 | Left-associative  | `&&`                   |
-| Left-associative  | `\|\|`                   |
+| Left-associative  | `\|\|`                 |
 | Left-associative  | `and`                  |
 | Left-associative  | `xor`                  |
 | Left-associative  | `or`                   |
