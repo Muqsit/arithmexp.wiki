@@ -10,7 +10,7 @@ $registry->registerLabel("myconstant", 10);
 $parser->parse("myconstant * 2")->evaluate(); // 20
 $parser->parse("min(myconstant, 12)")->evaluate(); // 10
 ```
-A constant must be mapped to a numeric value (`int` or `float`). Unlike [functions](https://github.com/Muqsit/arithmexp/wiki/Function), resolving a constant's value does not involve any computation.
+A constant must be mapped to a value of the type `int|float|bool`). Unlike [functions](https://github.com/Muqsit/arithmexp/wiki/Function), resolving a constant's value does not involve any computation.
 
 ## List of pre-defined constants
 | Constant      | Value              |
